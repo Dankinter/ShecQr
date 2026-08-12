@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@source "../app";
+@source "../components";
+@source "../lib";
+
+@theme {
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display), system-ui, sans-serif;
+  --font-mono: var(--font-mono), 'Fira Code', monospace;
+  
+  --color-bg-base: #F7F8FC;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-subtle: #FAFBFF;
+  
+  --color-border: #E4E7F0;
+  --color-border-strong: #CDD2E8;
+  
+  --color-text-primary: #0F1220;
+  --color-text-secondary: #6B7394;
+  --color-text-muted: #A8AECA;
+  --color-text-inverse: #FFFFFF;
+  
+  --color-accent: #3B6EF6;
+  --color-accent-light: #EEF3FF;
+  
+  --color-success: #059669;
+  --color-danger: #DC2626;
+  --color-danger-light: #FEF2F2;
+  --color-danger-border: #FECACA;
+}
+
+:root {
+  /* ── Fondos ── */
+  --bg-base:       #F7F8FC;
+  --bg-surface:    #FFFFFF;
+  --bg-elevated:   #F0F2F8;
+  --bg-subtle:     #FAFBFF;
+
+  /* ── Bordes ── */
+  --border:        #E4E7F0;
+  --border-strong: #CDD2E8;
+  --border-focus:  rgba(59,110,246,0.4);
+
+  /* ── Texto ── */
+  --text-primary:  #0F1220;
+  --text-secondary:#6B7394;
+  --text-muted:    #A8AECA;
+  --text-inverse:  #FFFFFF;
+
+  /* ── Acento principal — Azul Synaptic ── */
+  --accent:        #3B6EF6;
+  --accent-hover:  #2558E8;
+  --accent-light:  #EEF3FF;
+  --accent-border: #DBEAFE;
+
+  /* ── Semánticos ── */
+  --success:       #059669;
+  --success-light: #ECFDF5;
+  --success-border:#A7F3D0;
+  --warning:       #D97706;
+  --warning-light: #FFFBEB;
+  --warning-border:#FDE68A;
+  --danger:        #DC2626;
+  --danger-light:  #FEF2F2;
+  --danger-border: #FECACA;
+  --info:          #0284C7;
+  --info-light:    #F0F9FF;
+
+  /* ── IA / Neural (interno — nunca exponer marca) ── */
+  --neural:        #7C3AED;
+  --neural-light:  #F5F3FF;
+  --neural-border: #DDD6FE;
+
+  /* ── Sombras ── */
+  --shadow-sm:  0 1px 2px rgba(15,18,32,0.05);
+  --shadow:     0 1px 3px rgba(15,18,32,0.08),
+                0 1px 2px rgba(15,18,32,0.04);
+  --shadow-md:  0 4px 12px rgba(15,18,32,0.08),
+                0 2px 4px rgba(15,18,32,0.04);
+  --shadow-lg:  0 8px 24px rgba(15,18,32,0.10),
+                0 4px 8px rgba(15,18,32,0.04);
+  --shadow-focus: 0 0 0 3px rgba(59,110,246,0.15);
+
+  /* ── Radios ── */
+  --radius-sm:  6px;
+  --radius:     10px;
+  --radius-md:  12px;
+  --radius-lg:  16px;
+  --radius-xl:  20px;
+
+  /* ── Tipografía ── */
+  --font-sans:  'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', monospace;
+
+  /* ── Transiciones ── */
+  --transition: all 0.15s ease;
+  --transition-slow: all 0.25s ease;
+}
+
+/* ── Animations ── */
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+
+@utility animate-gradient {
+  animation: gradient 3s linear infinite;
+}
+
+@utility animate-blob {
+  animation: blob 7s infinite;
+}
+
+@utility animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+@utility animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Scrollbar premium */
+::-webkit-scrollbar { width: 4px; height: 4px }
+::-webkit-scrollbar-track { background: transparent }
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Selección de texto */
+::selection {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+/* Focus visible global */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+/* Fix Autofill Amarillo en Chrome */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active{
+    -webkit-box-shadow: 0 0 0 30px var(--bg-surface) inset !important;
+    -webkit-text-fill-color: var(--text-primary) !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
