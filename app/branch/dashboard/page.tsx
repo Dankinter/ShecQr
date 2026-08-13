@@ -78,7 +78,7 @@ export default function BranchDashboard() {
           
           {/* Alta de Clientes */}
           <button 
-            onClick={() => router.push('/shecqr/branch/clients/new')}
+            onClick={() => router.push('/branch/clients/new')}
             className="group relative bg-[#121214]/60 backdrop-blur-3xl border border-white/10 rounded-[2rem] p-8 text-left hover:border-emerald-500/50 hover:bg-emerald-900/10 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.6)] hover:shadow-[0_20px_50px_-10px_rgba(16,185,129,0.2)] transform transition-all hover:-translate-y-1 duration-500 overflow-hidden"
           >
             <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-emerald-500/20 transition-all shadow-inner">
@@ -92,7 +92,7 @@ export default function BranchDashboard() {
 
           {/* Simulador / Emisor */}
           <button 
-            onClick={() => router.push('/shecqr/branch/loans/new')}
+            onClick={() => router.push('/branch/loans/new')}
             className="group relative bg-[#121214]/60 backdrop-blur-3xl border border-white/10 rounded-[2rem] p-8 text-left hover:border-emerald-500/50 hover:bg-emerald-900/10 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.6)] hover:shadow-[0_20px_50px_-10px_rgba(16,185,129,0.2)] transform transition-all hover:-translate-y-1 duration-500 overflow-hidden"
           >
             <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-emerald-500/20 transition-all shadow-inner">
@@ -106,7 +106,7 @@ export default function BranchDashboard() {
 
           {/* POS Caja */}
           <button 
-            onClick={() => router.push('/shecqr/branch/pos')}
+            onClick={() => router.push('/branch/pos')}
             className="group sm:col-span-2 relative bg-gradient-to-r from-emerald-600 to-emerald-800 rounded-[2rem] p-8 text-left shadow-[0_30px_60px_-10px_rgba(0,0,0,0.8),0_0_40px_rgba(16,185,129,0.3)] hover:shadow-[0_30px_70px_-10px_rgba(16,185,129,0.4)] transform transition-all hover:-translate-y-2 duration-500 overflow-hidden"
           >
             <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10" />
@@ -174,7 +174,7 @@ export default function BranchDashboard() {
                   )}
                 </td>
                 <td className="px-8 py-6 text-right">
-                  <button onClick={() => router.push('/shecqr/branch/pos')} className="text-emerald-500 hover:text-white transition-colors font-bold">
+                  <button onClick={() => router.push('/branch/pos')} className="text-emerald-500 hover:text-white transition-colors font-bold">
                     Cobrar Cuota
                   </button>
                 </td>

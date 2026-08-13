@@ -194,7 +194,7 @@ export default function BranchPOS() {
               <p className="text-gray-400 mt-2">La matriz ha recibido los fondos y la cuota del cliente ha sido rebajada.</p>
             </div>
 
-            <button onClick={() => router.push('/shecqr/branch/dashboard')} className="bg-white/10 hover:bg-white/20 text-white px-12 py-4 rounded-xl font-bold text-xl transition-all">
+            <button onClick={() => router.push('/branch/dashboard')} className="bg-white/10 hover:bg-white/20 text-white px-12 py-4 rounded-xl font-bold text-xl transition-all">
               Volver al Menú de la Filial
             </button>
           </div>

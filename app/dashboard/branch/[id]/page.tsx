@@ -1,10 +1,11 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, use } from 'react';
 import { useRouter } from 'next/navigation';
 import { shecqrBrowserClient } from '@/lib/shecqr/supabase';
 
-export default function BranchAuditView({ params }: { params: { id: string } }) {
+export default function BranchAuditView({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params);
   const router = useRouter();
   
   const [branchInfo, setBranchInfo] = useState({
@@ -19,16 +20,16 @@ export default function BranchAuditView({ params }: { params: { id: string } }) 
   useEffect(() => {
     async function loadData() {
       // Cargar Filial
-      const { data: branch } = await shecqrBrowserClient.from('shecqr_branches').select('*').eq('id', params.id).single();
+      const { data: branch } = await shecqrBrowserClient.from('shecqr_branches').select('*').eq('id', id).single();
       if (branch) {
         // Cargar Préstamos de la filial
         const { data: loans } = await shecqrBrowserClient
           .from('shecqr_loans')
           .select('*, shecqr_clients(*)')
-          .eq('branch_id', params.id);
+          .eq('branch_id', id);
 
         let totalIssued = 0;
-        let mapped = [];
+        let mapped: any[] = [];
 
         if (loans) {
           loans.forEach(l => totalIssued += Number(l.principal_amount));
@@ -52,13 +53,13 @@ export default function BranchAuditView({ params }: { params: { id: string } }) 
       }
     }
     loadData();
-  }, [params.id]);
+  }, [id]);
 
   return (
     <div className="p-4 md:p-12 max-w-7xl mx-auto space-y-12">
       <header className="flex items-center gap-4">
         <button 
-          onClick={() => router.push('/shecqr/dashboard')}
+          onClick={() => router.push('/dashboard')}
           className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors"
         >
           <svg className="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">

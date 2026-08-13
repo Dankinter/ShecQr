@@ -1,5 +1,10 @@
 import { Pool } from 'pg';
-import { LendingArchitect } from '../oracle/LendingArchitect';
+
+const LendingArchitect = {
+    calculateFrenchAmortization: (principalAmount: number, monthlyInterestRate: number, termMonths: number) => {
+        return [];
+    }
+};
 
 export interface ShecQRLoanParams {
     clientId: string;

@@ -5,20 +5,20 @@ import { formatCLP, parseCLP } from '@/lib/shecqr/utils';
 import { shecqrBrowserClient } from '@/lib/shecqr/supabase';
 
 export default function TreasuryDashboard() {
-  const [branches, setBranches] = useState<any[]>([]);
-  const [selectedBranch, setSelectedBranch] = useState('');
+  const [workers, setWorkers] = useState<any[]>([]);
+  const [selectedWorker, setSelectedWorker] = useState('');
   const [amount, setAmount] = useState('');
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    async function fetchBranches() {
-      const { data } = await shecqrBrowserClient.from('shecqr_branches').select('*');
+    async function fetchWorkers() {
+      const { data } = await shecqrBrowserClient.from('shecqr_profiles').select('*');
       if (data) {
-        setBranches(data);
-        if (data.length > 0) setSelectedBranch(data[0].id);
+        setWorkers(data);
+        if (data.length > 0) setSelectedWorker(data[0].id);
       }
     }
-    fetchBranches();
+    fetchWorkers();
   }, []);
 
   const handleTransfer = async (e: React.FormEvent) => {
@@ -26,22 +26,22 @@ export default function TreasuryDashboard() {
     setLoading(true);
     
     try {
-      const branchToUpdate = branches.find(b => b.id === selectedBranch);
-      if (!branchToUpdate) return;
+      const workerToUpdate = workers.find(w => w.id === selectedWorker);
+      if (!workerToUpdate) return;
       
       const parsedAmount = parseCLP(amount);
-      const newBalance = Number(branchToUpdate.wallet_balance_clp) + parsedAmount;
+      const newBalance = Number(workerToUpdate.wallet_balance) + parsedAmount;
 
       const { error } = await shecqrBrowserClient
-        .from('shecqr_branches')
-        .update({ wallet_balance_clp: newBalance })
-        .eq('id', selectedBranch);
+        .from('shecqr_profiles')
+        .update({ wallet_balance: newBalance })
+        .eq('id', selectedWorker);
         
       if (error) throw error;
 
       // Actualizar estado local
-      setBranches(branches.map(b => b.id === selectedBranch ? { ...b, wallet_balance_clp: newBalance } : b));
-      alert(`✅ Capital Inyectado exitosamente a la filial.`);
+      setWorkers(workers.map(w => w.id === selectedWorker ? { ...w, wallet_balance: newBalance } : w));
+      alert(`✅ Capital inyectado exitosamente a la billetera del trabajador.`);
       setAmount('');
     } catch (err) {
       console.error(err);
@@ -57,7 +57,7 @@ export default function TreasuryDashboard() {
         <h1 className="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 to-emerald-600">
           Tesorería shecQR
         </h1>
-        <p className="text-emerald-500/70 mt-2 text-lg">Inyección manual de capital a red de sucursales</p>
+        <p className="text-emerald-500/70 mt-2 text-lg">Inyección manual de liquidez a las billeteras de Trabajadores Móviles</p>
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -91,20 +91,27 @@ export default function TreasuryDashboard() {
             <form onSubmit={handleTransfer} className="space-y-6">
               
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Filial Destino</label>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  {branches.map(b => (
+                <label className="block text-sm font-medium text-gray-300 mb-2">Trabajador Destino (Cajero Móvil)</label>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {workers.map(w => (
                     <div 
-                      key={b.id} 
-                      onClick={() => setSelectedBranch(b.id)}
+                      key={w.id} 
+                      onClick={() => setSelectedWorker(w.id)}
                       className={`cursor-pointer border rounded-2xl p-4 transition-all duration-300 ${
-                        selectedBranch === b.id 
+                        selectedWorker === w.id 
                           ? 'border-emerald-500 bg-emerald-500/10 shadow-[0_0_15px_rgba(16,185,129,0.15)]' 
                           : 'border-white/10 hover:border-white/20 hover:bg-white/5'
                       }`}
                     >
-                      <p className="font-bold text-white">{b.name}</p>
-                      <p className="text-sm text-emerald-500 mt-1">Saldo: ${(Number(b.wallet_balance_clp)).toLocaleString('es-CL')}</p>
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center font-bold text-gray-400">
+                          W
+                        </div>
+                        <div>
+                          <p className="font-bold text-white">{w.full_name}</p>
+                          <p className="text-sm text-emerald-500 font-mono mt-0.5">Saldo: ${(Number(w.wallet_balance) || 0).toLocaleString('es-CL')}</p>
+                        </div>
+                      </div>
                     </div>
                   ))}
                 </div>

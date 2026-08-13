@@ -48,7 +48,7 @@ export default function NewClientOnboarding() {
     <div className="p-4 md:p-12 max-w-4xl mx-auto space-y-12">
       <header className="flex items-center gap-4">
         <button 
-          onClick={() => router.push('/shecqr/branch/dashboard')}
+          onClick={() => router.push('/branch/dashboard')}
           className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors"
         >
           <svg className="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -154,7 +154,7 @@ export default function NewClientOnboarding() {
 
           <div className="pt-4 flex justify-center gap-4">
             <button 
-              onClick={() => router.push('/shecqr/branch/loans/new')}
+              onClick={() => router.push('/branch/loans/new')}
               className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-8 rounded-xl transition-all shadow-[0_0_20px_rgba(16,185,129,0.2)]"
             >
               Proceder a Emitir Crédito
